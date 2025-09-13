@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITHRA - Kerala Cultural Festival</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap">
+    <style>
+        :root {
+            --primary: #006400; /* Kerala green */
+            --secondary: #FF9933; /* Kerala orange */
+            --accent: #FFD700; /* Gold */
+            --light: #f8f9fa;
+            --dark: #212529;
+            --kerala-red: #CC0000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            background-color: #f5f5f5;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: rgba(0, 100, 0, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            height: 100%;
+            top: 0;
+            left: -250px;
+            z-index: 1050;
+            transition: all 0.4s ease-in-out;
+            padding-top: 5rem;
+            color: white;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-links .nav-link {
+            display: block;
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .sidebar-links .nav-link:hover,
+        .sidebar-links .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1060;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1580135390424-701bd6cce890?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .event-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            border: none;
+            background: white;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-title {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .schedule-day {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .sponsor-img {
+            height: 80px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .sponsor-img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #6c757d;
+        }
+
+        .kerala-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50,0 C77.614,0 100,22.386 100,50 C100,77.614 77.614,100 50,100 C22.386,100 0,77.614 0,50 C0,22.386 22.386,0 50,0 Z" fill="%23006400"/></svg>');
+            background-size: 200px;
+        }
+
+        .cultural-element {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .elephant {
+            bottom: 20px;
+            left: 5%;
+            animation: moveElephant 30s linear infinite;
+        }
+
+        .kathakali {
+            top: 40%;
+            right: 10%;
+            animation: rotateKathakali 20s linear infinite;
+        }
+
+        .coconut {
+            bottom: 100px;
+            right: 15%;
+            animation: bounce 5s ease-in-out infinite;
+        }
+
+        .boat {
+            top: 30px;
+            left: 15%;
+            animation: floatBoat 15s ease-in-out infinite;
+        }
+
+        @keyframes moveElephant {
+            0% { transform: translateX(-100px) rotate(0deg); }
+            100% { transform: translateX(calc(100vw + 100px)) rotate(360deg); }
+        }
+
+        @keyframes rotateKathakali {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes floatBoat {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        .cultural-highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+
+        .cultural-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .cultural-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cultural-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .cultural-element {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sidebar-toggle" id="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a class="sidebar-brand" href="#">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwIDBDOC45NTQgMCAwIDguOTU0IDAgMjBDMCAzMS4wNDYgOC45NTQgNDAgMjAgNDBDMzEuMDQ2IDQwIDQwIDMxLjA0NiA0MCAyMEM0MCA4Ljk1NCAzMS4wNDYgMCAyMCAwWk0yOCAzM0wyOCAyMkwyMCAxN0wxMiAyMkwxMiAzM0wyMCAyOEwyOCAzM1pNMjAgMTVDMjUuNTIzIDE1IDMwIDE5LjQ3NyAzMCAyNUMzMCAzMC41MjMgMjUuNTIzIDM1IDIwIDM1QzE0LjQ3NyAzNSAxMCAzMC41MjMgMTAgMjVDMTAgMTkuNDc3IDE0LjQ3NyAxNSAyMCAxNVoiIGZpbGw9IiNGRkQ3MDAiLz4KPC9zdmc+" alt="Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+                AITHRA'25
+            </a>
+        </div>
+        <ul class="sidebar-links">
+            <li><a class="nav-link active" href="#">Home</a></li>
+            <li><a class="nav-link" href="#">Events</a></li>
+            <li><a class="nav-link" href="#">Schedule</a></li>
+            <li><a class="nav-link" href="#">Gallery</a></li>
+            <li><a class="nav-link" href="#">Sponsors</a></li>
+            <li><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+        <div class="p-4 text-center">
+             <a class="btn btn-outline-light w-100" href="#">Register</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="kerala-pattern"></div>
+        <div class="cultural-element elephant">🐘</div>
+        <div class="cultural-element kathakali">🎭</div>
+        <div class="cultural-element coconut">🥥</div>
+        <div class="cultural-element boat">🛶</div>
+        
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">AITHRA'25</h1>
+                    <p class="hero-subtitle">Amal Jyothi College of Engineering (Autonomous) Kanjirappally</p>
+                    <p class="lead">Celebrating the Rich Cultural Heritage of Kerala through Art, Music, and Performance</p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-primary me-3">Register Now</a>
+                        <a href="#" class="btn btn-outline-light">View Events</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div style="font-size: 8rem; opacity: 0.2;">
+                        <i class="fas fa-music"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Countdown to AITHRA'25</h2>
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section class="cultural-highlight">
+        <div class="container">
+            <h2 class="section-title text-white">Kerala Cultural Highlights</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="cultural-card">
+                        <div class="cultural-icon">💃</div>
+                        <h3>Traditional Dance</h3>
+                        <p>Experience the grace of Kathakali, Mohiniyattam, and other classical dance forms of Kerala.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="cultural-card">
+                        <div class="cultural-icon">🥁</div>
+                        <h3>Folk Music</h3>
+                        <p>Enjoy the rhythmic beats of Chenda, Thimila, and other traditional Kerala percussion instruments.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="cultural-card">
+                        <div class="cultural-icon">🎭</div>
+                        <h3>Art Forms</h3>
+                        <p>Witness the vibrant Theyyam, Koodiyattam, and other ritualistic art forms of Kerala.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Event Categories</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Music Events">
+                        <div class="card-body">
+                            <h3 class="event-title">Music Events</h3>
+                            <p class="card-text">Battle of bands, solo singing, classical music and more.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Dance Events">
+                        <div class="card-body">
+                            <h3 class="event-title">Dance Events</h3>
+                            <p class="card-text">Group dance, solo performances, and traditional dance competitions.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Dramatics">
+                        <div class="card-body">
+                            <h3 class="event-title">Dramatics</h3>
+                            <p class="card-text">Street plays, stage dramas, and mime performances.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Art Events">
+                        <div class="card-body">
+                            <h3 class="event-title">Art Events</h3>
+                            <p class="card-text">Sketching, painting, rangoli, and digital art competitions.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Literary Events">
+                        <div class="card-body">
+                            <h3 class="event-title">Literary Events</h3>
+                            <p class="card-text">Debates, quizzes, creative writing, and poetry competitions.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card event-card">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top event-img" alt="Informal Events">
+                        <div class="card-body">
+                            <h3 class="event-title">Informal Events</h3>
+                            <p class="card-text">Fun games, treasure hunts, and informal competitions.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">View Events</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Event Schedule</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="schedule-day">
+                        <h3>Day 1</h3>
+                        <p>October 13, 2025</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Inauguration Ceremony</h5>
+                        <p class="mb-1">10:00 AM - 11:30 AM</p>
+                        <p class="mb-0 text-muted">Main Auditorium</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Kathakali Performance</h5>
+                        <p class="mb-1">2:00 PM - 4:00 PM</p>
+                        <p class="mb-0 text-muted">Cultural Hall</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Classical Music Night</h5>
+                        <p class="mb-1">7:00 PM - 10:00 PM</p>
+                        <p class="mb-0 text-muted">Open Air Theater</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="schedule-day">
+                        <h3>Day 2</h3>
+                        <p>October 14, 2025</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Traditional Dance Competition</h5>
+                        <p class="mb-1">10:00 AM - 1:00 PM</p>
+                        <p class="mb-0 text-muted">Dance Hall</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Art Exhibition</h5>
+                        <p class="mb-1">11:00 AM - 4:00 PM</p>
+                        <p class="mb-0 text-muted">Art Gallery</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Folk Music Performance</h5>
+                        <p class="mb-1">4:00 PM - 6:00 PM</p>
+                        <p class="mb-0 text-muted">Amphitheater</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="schedule-day">
+                        <h3>Day 3</h3>
+                        <p>October 15, 2025</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Theyyam Performance</h5>
+                        <p class="mb-1">10:00 AM - 12:00 PM</p>
+                        <p class="mb-0 text-muted">Main Ground</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Battle of Bands</h5>
+                        <p class="mb-1">2:00 PM - 5:00 PM</p>
+                        <p class="mb-0 text-muted">Open Air Theater</p>
+                    </div>
+                    <div class="schedule-item">
+                        <h5>Prize Distribution & Closing Ceremony</h5>
+                        <p class="mb-1">6:00 PM - 8:00 PM</p>
+                        <p class="mb-0 text-muted">Main Auditorium</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Our Sponsors</h2>
+            <div class="row align-items-center">
+                <div class="col-md-3 col-6 mb-4 text-center">
+                    <img src="https://via.placeholder.com/150x80/006400/FFFFFF?text=Sponsor+1" class="sponsor-img" alt="Sponsor 1">
+                </div>
+                <div class="col-md-3 col-6 mb-4 text-center">
+                    <img src="https://via.placeholder.com/150x80/FF9933/FFFFFF?text=Sponsor+2" class="sponsor-img" alt="Sponsor 2">
+                </div>
+                <div class="col-md-3 col-6 mb-4 text-center">
+                    <img src="https://via.placeholder.com/150x80/006400/FFFFFF?text=Sponsor+3" class="sponsor-img" alt="Sponsor 3">
+                </div>
+                <div class="col-md-3 col-6 mb-4 text-center">
+                    <img src="https://via.placeholder.com/150x80/FF9933/FFFFFF?text=Sponsor+4" class="sponsor-img" alt="Sponsor 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3>AITHRA'25</h3>
+                    <p>Amal Jyothi College of Engineering (Autonomous)<br>Kanjirappally, Kerala</p>
+                    <p>Email: aithra@amaljyothi.ac.in<br>Phone: +91 481 123 4567</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h3>Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Events</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Schedule</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Gallery</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2025 AITHRA - Amal Jyothi College of Engineering. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Countdown timer
+        function updateCountdown() {
+            const targetDate = new Date('October 13, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close sidebar when a link is clicked
+        document.querySelectorAll('.sidebar-links .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        });
+    </script>
+    
+</body>
+</html>
